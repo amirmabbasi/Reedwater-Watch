@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#090d12" />
+  <title>Reedwater Watch — An ASCII 3D Adventure</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game-canvas" aria-label="3D ASCII game scene"></canvas>
+
+    <div id="vignette"></div>
+    <header id="brand">
+      <div class="sigil">✦</div>
+      <div>
+        <div class="brand-title">REEDWATER WATCH</div>
+        <div class="brand-subtitle">THE NIGHT FERRY · NORTH BANK</div>
+      </div>
+    </header>
+
+    <section id="objective" class="hud-panel">
+      <div class="eyebrow">CURRENT DUTY</div>
+      <div class="objective-title">Kindle the watchfires</div>
+      <div id="fire-progress" class="fire-progress">
+        <span class="fire-gem">◇</span><span class="fire-gem">◇</span><span class="fire-gem">◇</span>
+        <span id="fire-count">0 / 3 lit</span>
+      </div>
+      <div class="objective-note" id="objective-note">The river swallowed the last of the light.</div>
+    </section>
+
+    <section id="status" class="hud-panel">
+      <div class="status-row"><span class="eyebrow">VITALITY</span><span id="health-value">◆ ◆ ◆</span></div>
+      <div class="health-track"><div id="health-fill"></div></div>
+      <div class="status-row dash-row"><span class="eyebrow">DASH</span><span id="dash-status">READY</span></div>
+    </section>
+
+    <div id="location-label"><span class="location-mark">✧</span> REEDWATER FERRY</div>
+    <div id="prompt" class="prompt hidden">[ E ]  Interact</div>
+    <div id="toast" class="toast"></div>
+
+    <footer id="controls-hint">
+      <div><kbd>W A S D</kbd> Move <i>·</i> <kbd>SPACE</kbd> Jump <i>·</i> <kbd>SHIFT</kbd> Dash</div>
+      <div><kbd>LMB</kbd> Slash <i>·</i> <kbd>E</kbd> Interact <i>·</i> <kbd>C</kbd> Zoom <i>·</i> <kbd>G</kbd> Atlas <i>·</i> <kbd>ESC</kbd> Pause</div>
+    </footer>
+
+    <button id="atlas-button" class="utility-button" type="button">ATLAS <span>G</span></button>
+    <button id="pause-button" class="utility-button" type="button" aria-label="Pause">Ⅱ</button>
+
+    <section id="start-screen" class="screen visible">
+      <div class="screen-card intro-card">
+        <div class="eyebrow intro-kicker">A SMALL TALE OF THE FERRY ROAD</div>
+        <div class="intro-mark">✦</div>
+        <h1>REEDWATER<br/><em>WATCH</em></h1>
+        <p class="intro-description">Three watchfires have gone dark. Cross the river, kindle the old flames, and bring the night watch home.</p>
+        <div class="intro-controls"><span>WASD</span> MOVE <b>·</b> <span>SHIFT</span> DASH <b>·</b> <span>CLICK</span> SLASH</div>
+        <button id="start-button" class="primary-button" type="button">BEGIN THE WATCH <span>→</span></button>
+        <div class="intro-foot">BEST EXPERIENCED WITH A KEYBOARD</div>
+      </div>
+    </section>
+
+    <section id="pause-screen" class="screen">
+      <div class="screen-card pause-card">
+        <div class="eyebrow">THE NIGHT WATCH</div>
+        <h2>Watch paused</h2>
+        <p>The river keeps moving. The fires can wait.</p>
+        <button id="resume-button" class="primary-button" type="button">KEEP EXPLORING <span>→</span></button>
+        <div class="pause-controls"><kbd>WASD</kbd> Move · <kbd>SPACE</kbd> Jump · <kbd>SHIFT</kbd> Dash<br/><kbd>LMB</kbd> Slash · <kbd>E</kbd> Interact · <kbd>C</kbd> Zoom · <kbd>G</kbd> Atlas</div>
+      </div>
+    </section>
+
+    <section id="atlas-screen" class="screen">
+      <div class="screen-card atlas-card">
+        <div class="atlas-heading"><div><div class="eyebrow">REEDWATER SURVEY</div><h2>River atlas</h2></div><button id="atlas-close" class="close-button" type="button">×</button></div>
+        <canvas id="atlas-map" width="640" height="430"></canvas>
+        <div class="atlas-legend"><span>✦ You</span><span>◇ Watchfire</span><span>≈ River</span><span>╱ Bridge</span></div>
+        <div class="atlas-foot">Find the three dark watchfires along the old ferry road.</div>
+      </div>
+    </section>
+
+    <section id="complete-screen" class="screen">
+      <div class="screen-card complete-card">
+        <div class="eyebrow">THE NIGHT WATCH</div>
+        <div class="complete-mark">✦</div>
+        <h2>The fires remember.</h2>
+        <p>All three watchfires burn again. The ferry road is no longer swallowed by night.</p>
+        <button id="again-button" class="primary-button" type="button">WALK THE ROAD AGAIN <span>↻</span></button>
+      </div>
+    </section>
+
+    <div id="loading" class="loading-screen"><div class="loading-mark">✦</div><div>RAISING THE FERRY ROAD</div><div class="loading-bar"><span></span></div></div>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
